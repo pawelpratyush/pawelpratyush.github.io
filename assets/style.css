@@ -297,6 +297,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
 .t-milestone   { --c: var(--c-milestone); }
 .t-service     { --c: var(--c-service); }
 .t-teaching    { --c: var(--c-teaching); }
+.t-feature     { --c: var(--accent); }
 .t-journal     { --c: var(--c-journal); }
 .t-chapter     { --c: var(--c-chapter); }
 .t-oral        { --c: var(--c-oral); }

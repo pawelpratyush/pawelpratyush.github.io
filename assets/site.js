@@ -12,7 +12,7 @@
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const NEWS_LABEL = {
     publication: "Publication", talk: "Presentation", award: "Award", grant: "Grant",
-    milestone: "Milestone", service: "Service", teaching: "Teaching"
+    milestone: "Milestone", service: "Service", teaching: "Teaching", feature: "Featured"
   };
   const TALK_LABEL = { oral: "Oral", poster: "Poster", talk: "Talk" };
   const TALK_CLASS = { oral: "t-oral", poster: "t-poster", talk: "t-talkk" };
