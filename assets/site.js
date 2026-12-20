@@ -5,7 +5,8 @@
     ["news.html", "News"],
     ["research.html", "Research"],
     ["publications.html", "Publications"],
-    ["experience.html", "Experience"]
+    ["experience.html", "Experience"],
+    ["awards.html", "Awards & Service"]
   ];
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];

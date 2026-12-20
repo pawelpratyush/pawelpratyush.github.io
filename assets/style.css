@@ -430,6 +430,18 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
 .xp-card li { margin-bottom: 6px; }
 .xp-card li b { color: var(--ink); }
 .xp-card li::marker { color: var(--accent); }
+.courses-label { margin: 18px 0 4px; font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.xp-card .courses { list-style: none; margin: 0; padding: 0; }
+.courses li { display: grid; grid-template-columns: minmax(0, 1fr) 84px 92px; gap: 16px; margin: 0; padding: 8px 0; border-top: 1px solid var(--line); }
+.courses b { font-weight: 500; }
+.courses span { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.courses span:last-child { text-align: right; }
+@media (max-width: 600px) {
+  .courses li { grid-template-columns: auto 1fr; gap: 0 14px; }
+  .courses b { grid-column: 1 / -1; }
+  .courses span:empty { display: none; }
+  .courses span:last-child { text-align: left; }
+}
 .xp-lede { margin: 12px 0 0; color: var(--ink); text-wrap: pretty; }
 
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -478,7 +490,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
   .stat:nth-child(3) { border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
-@media (max-width: 860px) {
+.topnav nav a { white-space: nowrap; }
+@media (max-width: 1060px) {
   .nav-toggle { display: inline-grid; }
   .topnav nav {
     position: absolute; left: 0; right: 0; top: 68px; background: var(--bg); border-bottom: 1px solid var(--line);
@@ -641,6 +654,17 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
 /* linked sections stop below the sticky header */
 [id] { scroll-margin-top: 92px; }
 .section[id] { scroll-margin-top: 44px; }
+
+/* ---------- Service ---------- */
+.svc { grid-template-columns: 230px 1fr; gap: 24px 28px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.svc dt { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: baseline; }
+.svc dt i { color: var(--accent); font-size: .95rem; text-align: center; }
+.svc .key span { font-weight: 600; color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.svc dd b { font-weight: 600; color: var(--ink); }
+@media (max-width: 700px) {
+  .svc { grid-template-columns: 1fr; gap: 8px; padding: 20px 18px; }
+  .svc dd:last-child { margin-bottom: 0; }
+}
 
 /* ---------- About page overview ---------- */
 .glance { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 36px; }
