@@ -19,6 +19,10 @@ Almost everything lives in **`assets/data.js`**:
 - `PUBLICATIONS` / `TALKS`: wrap your own name in `**…**` to bold it (a paper whose author list starts with your bolded name is tagged "First author" automatically)
 - `FEATURED`: the three papers highlighted on the home page, matched by DOI (section currently hidden)
 
+### Jump links
+The "On this page" row under each page title is built from every element that has an `id` and `data-jump="Label"`.
+Add or remove that attribute to change the links.
+
 ### Hidden sections
 These are commented out, not deleted. To show one again, delete its `<!-- HIDDEN: …` line and its `END HIDDEN: … -->` line.
 - `index.html`: Summary banner, Featured publications

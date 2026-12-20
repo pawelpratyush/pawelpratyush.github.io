@@ -314,15 +314,46 @@
     talks: () => TALKS.length
   };
 
-  /* ---------- reveal on scroll ---------- */
-  function reveal() {
-    const els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
-    document.documentElement.classList.add("js-reveal");
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-    }), { rootMargin: "0px 0px -40px 0px" });
-    els.forEach(e => io.observe(e));
+  /* ---------- jump links ---------- */
+  // Every element with data-jump="Label" (and an id) gets a link in a row under the page title.
+  function jumpLinks() {
+    const items = [...document.querySelectorAll("[data-jump][id]")];
+    const top = document.querySelector(".page-hero, .hero");
+    if (!top || items.length < 2) return;
+    const nav = document.createElement("nav");
+    nav.className = "jump";
+    nav.setAttribute("aria-label", "On this page");
+    nav.innerHTML = `<div class="container"><span class="jump-label">On this page</span><ul>${
+      items.map(e => `<li><a href="#${e.id}">${esc(e.dataset.jump)}</a></li>`).join("")}</ul></div>`;
+    top.after(nav);
+
+    const list = nav.querySelector("ul"), links = [...nav.querySelectorAll("a")];
+    let shown = -1, clicked = false;
+    const mark = i => {
+      if (i === shown) return;
+      shown = i;
+      links.forEach((a, k) => { if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      const a = links[i];
+      if (a) list.scrollTo({ left: a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+    };
+    const update = () => {
+      if (clicked) return;
+      // Skip sections sitting in a right-hand column: they are on screen together with the left one.
+      const main = items.map((e, i) => ({ i, box: e.getBoundingClientRect() })).filter(x => x.box.left < innerWidth * .4);
+      const passed = main.filter(x => x.box.top <= 190);
+      const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const now = atEnd ? main[main.length - 1] : passed[passed.length - 1];
+      mark(now ? now.i : -1);
+    };
+    // After a click, keep that link marked until the visitor scrolls on their own.
+    links.forEach((a, i) => a.addEventListener("click", () => { mark(i); clicked = true; }));
+    ["wheel", "touchmove", "keydown"].forEach(ev => addEventListener(ev, () => { clicked = false; }, { passive: true }));
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+    // The page is drawn by this script, so go to the linked section once everything is in place.
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
   }
 
   /* ---------- boot ---------- */
@@ -338,6 +369,6 @@
     document.querySelectorAll("[data-tasks]").forEach(renderTasks);
     document.querySelectorAll("[data-stat]").forEach(e => { const f = STATS[e.dataset.stat]; if (f) e.textContent = f(); });
     document.querySelectorAll("[data-cv]").forEach(e => e.setAttribute("href", SITE.cv));
-    reveal();
+    jumpLinks();
   });
 })();
