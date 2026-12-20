@@ -119,6 +119,14 @@
     target.innerHTML = socialLinks().replace(/<a /g, '<a class="btn btn-icon" ');
   }
 
+  /* ---------- "See more" bands (About page) ---------- */
+  // The last item of a preview list is only a hint that there is more: it is clipped, fades out
+  // behind the .see-more link, and is skipped by keyboards and screen readers.
+  function fadeLast(target) {
+    const last = target.querySelector("li:last-child");
+    if (last) { last.classList.add("peek"); last.inert = true; }
+  }
+
   /* ---------- news ---------- */
   function newsItem(n) {
     return `<li class="tl-item" data-type="${n.type}">
@@ -131,7 +139,8 @@
   function renderNews(target) {
     const limit = +target.dataset.limit || 0;
     if (limit) {
-      target.innerHTML = `<ul class="timeline-news">${NEWS.slice(0, limit).map(newsItem).join("")}</ul>`;
+      target.innerHTML = `<ul class="timeline-news">${NEWS.slice(0, limit + 1).map(newsItem).join("")}</ul>`;
+      fadeLast(target);
       return;
     }
     const types = Object.keys(NEWS_LABEL).filter(t => NEWS.some(n => n.type === t));
@@ -154,21 +163,29 @@
     }));
   }
 
-  /* ---------- featured publications ---------- */
+  // Figure from the paper, on a white panel at the top of its card. Opens full size.
+  function figure(p, caption) {
+    const f = p.fig;
+    if (!f) return "";
+    return `<figure class="pub-fig"><a href="${f.src}" target="_blank" rel="noopener" title="${esc(f.note)}. Click to enlarge."><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(f.alt)}" loading="lazy"></a>${
+      caption ? `<figcaption>${esc(f.note)}</figcaption>` : ""}</figure>`;
+  }
+
+  /* ---------- selected publications (About page) ---------- */
   function renderFeatured(target) {
-    target.innerHTML = FEATURED.map(f => {
+    const card = f => {
       const p = PUBLICATIONS.find(x => x.doi === f.doi);
       if (!p) return "";
-      const journal = p.venue.split(",")[0].replace(/\s+\d.*$/, "");
-      const name = p.title.split(":")[0];
-      const sub = p.title.includes(":") ? p.title.slice(p.title.indexOf(":") + 1).trim() : "";
-      return `<article class="feature reveal">
-        <div class="venue">${esc(journal)} · ${p.year}</div>
-        <h3><a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">${esc(name)}</a></h3>
-        <p>${esc(f.blurb || sub)}</p>
-        <a class="link-arrow" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">Read paper<i class="fa-solid fa-arrow-right"></i></a>
+      const venue = p.venue.split(",")[0].replace(/\s+\d.*$/, "");
+      return `<article class="pub">${figure(p)}
+        <div class="sel-meta"><span>${esc(venue)} · ${p.year}</span>${isFirst(p) ? '<span class="tag t-first">First author</span>' : ""}</div>
+        <h3><a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">${esc(f.name || p.title.split(":")[0])}</a></h3>
+        <p>${esc(p.blurb || "")}</p>
       </article>`;
-    }).join("");
+    };
+    target.innerHTML = `
+      <div class="sel-grid">${FEATURED.slice(0, SELECTED_SHOWN).map(card).join("")}</div>
+      <div class="sel-grid peek" inert>${FEATURED.slice(SELECTED_SHOWN, SELECTED_SHOWN + 2).map(card).join("")}</div>`;
   }
 
   /* ---------- publications ---------- */
@@ -189,12 +206,12 @@
         ${PUBLICATIONS.filter(p => p.year === y).map(p => {
           const link = p.doi ? `https://doi.org/${p.doi}` : (p.pdf || "#");
           const hay = (p.title + " " + plain(p.authors) + " " + p.venue).toLowerCase();
-          return `<article class="pub" data-first="${isFirst(p)}" data-hay="${esc(hay)}">
+          return `<article class="pub" data-first="${isFirst(p)}" data-hay="${esc(hay)}">${figure(p, true)}
             <div>
-              ${isFirst(p) ? '<div class="pub-tags"><span class="tag t-first"><i class="fa-solid fa-star" style="font-size:.6rem"></i> First author</span></div>' : ""}
+              <div class="sel-meta"><span>${esc(p.venue)}, ${p.year}</span>${isFirst(p) ? '<span class="tag t-first">First author</span>' : ""}</div>
               <h3><a href="${link}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
               <p class="authors">${bold(p.authors)}</p>
-              <p class="venue">${esc(p.venue)}, ${p.year}</p>
+              ${p.blurb ? `<p class="blurb">${esc(p.blurb)}</p>` : ""}
               <div class="pub-actions">
                 ${p.doi ? `<a class="btn-sm" href="${link}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> DOI</a>` : ""}
                 ${p.pdf ? `<a class="btn-sm" href="${p.pdf}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> PDF</a>` : ""}
@@ -262,6 +279,16 @@
       </article>`).join("");
   }
 
+  // About page: the three latest first-author oral presentations, then one more fading out.
+  function renderTopTalks(target) {
+    const mine = TALKS.filter(isFirst), orals = mine.filter(t => t.kind === "oral").slice(0, 3);
+    const where = t => t.venue.startsWith("AMS") ? t.venue.replace(/ \(.*$/, "") : (t.venue.match(/\(([A-Z]+) \d+\)$/) || [, t.venue])[1];
+    target.innerHTML = orals.concat(mine.filter(t => !orals.includes(t)).slice(0, 1)).map(t => `
+      <li><span class="ic talk-ic"><i class="fa-solid fa-microphone"></i></span><div><b>${esc(t.title)}</b><span>${
+        { oral: "Oral presentation", poster: "Poster" }[t.kind] || "Talk"}, ${esc(where(t))} ${t.year}</span></div><span class="yr">${t.year}</span></li>`).join("");
+    fadeLast(target);
+  }
+
   /* ---------- task map ---------- */
   // Small drawing of what a single prediction is made for: residues, a whole chain, or a pair.
   function glyph(kind) {
@@ -314,48 +341,6 @@
     talks: () => TALKS.length
   };
 
-  /* ---------- jump links ---------- */
-  // Every element with data-jump="Label" (and an id) gets a link in a row under the page title.
-  function jumpLinks() {
-    const items = [...document.querySelectorAll("[data-jump][id]")];
-    const top = document.querySelector(".page-hero, .hero");
-    if (!top || items.length < 2) return;
-    const nav = document.createElement("nav");
-    nav.className = "jump";
-    nav.setAttribute("aria-label", "On this page");
-    nav.innerHTML = `<div class="container"><span class="jump-label">On this page</span><ul>${
-      items.map(e => `<li><a href="#${e.id}">${esc(e.dataset.jump)}</a></li>`).join("")}</ul></div>`;
-    top.after(nav);
-
-    const list = nav.querySelector("ul"), links = [...nav.querySelectorAll("a")];
-    let shown = -1, clicked = false;
-    const mark = i => {
-      if (i === shown) return;
-      shown = i;
-      links.forEach((a, k) => { if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-      const a = links[i];
-      if (a) list.scrollTo({ left: a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
-    };
-    const update = () => {
-      if (clicked) return;
-      // Skip sections sitting in a right-hand column: they are on screen together with the left one.
-      const main = items.map((e, i) => ({ i, box: e.getBoundingClientRect() })).filter(x => x.box.left < innerWidth * .4);
-      const passed = main.filter(x => x.box.top <= 190);
-      const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-      const now = atEnd ? main[main.length - 1] : passed[passed.length - 1];
-      mark(now ? now.i : -1);
-    };
-    // After a click, keep that link marked until the visitor scrolls on their own.
-    links.forEach((a, i) => a.addEventListener("click", () => { mark(i); clicked = true; }));
-    ["wheel", "touchmove", "keydown"].forEach(ev => addEventListener(ev, () => { clicked = false; }, { passive: true }));
-    addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
-    update();
-    // The page is drawn by this script, so go to the linked section once everything is in place.
-    const target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
-  }
-
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     header();
@@ -366,9 +351,19 @@
     document.querySelectorAll("[data-featured]").forEach(renderFeatured);
     document.querySelectorAll("[data-pubs]").forEach(renderPubs);
     document.querySelectorAll("[data-talks]").forEach(renderTalks);
+    document.querySelectorAll("[data-top-talks]").forEach(renderTopTalks);
     document.querySelectorAll("[data-tasks]").forEach(renderTasks);
     document.querySelectorAll("[data-stat]").forEach(e => { const f = STATS[e.dataset.stat]; if (f) e.textContent = f(); });
     document.querySelectorAll("[data-cv]").forEach(e => e.setAttribute("href", SITE.cv));
-    jumpLinks();
+    // The page is drawn by this script, so go to a linked section (page.html#section) once everything is in place.
+    // Jump straight there: a smooth scroll can be cut short on a long page. Repeat once fonts and images are in.
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) {
+      let moved = false;
+      ["wheel", "touchmove", "keydown", "pointerdown"].forEach(ev => addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
+      const go = () => { if (!moved) target.scrollIntoView({ behavior: "instant" }); };
+      go();
+      addEventListener("load", () => requestAnimationFrame(go));
+    }
   });
 })();

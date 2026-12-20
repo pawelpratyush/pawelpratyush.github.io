@@ -25,8 +25,8 @@
         <div>
           <p class="eyebrow">PhD Candidate · Rochester Institute of Technology</p>
           <h1>Pawel <span class="accent">Pratyush</span></h1>
-          <p class="lead">I bring <b>natural language processing</b> and <b>deep learning</b> to biology. I adapt
-            <b>protein language models</b>, LLMs trained on protein sequences, to predict which amino acids are modified,
+          <p class="lead">I work on AI for scientific discovery, bringing natural language processing and deep learning to biology. I adapt
+            protein language models, LLMs trained on protein sequences, to predict which amino acids are modified,
             bind or interact, why the model thinks so, and how sure it is.</p>
           <div class="hero-meta">
             <span><i class="fa-solid fa-location-dot"></i>Rochester, NY</span>
@@ -58,41 +58,28 @@
 
   <section class="section" id="about">
     <div class="container about-grid">
-      <div class="reveal" id="about-me" data-jump="About">
+      <div class="reveal" id="about-me">
         <p class="eyebrow">About</p>
         <div class="section-head"><h2>Natural language processing for proteins, at single-residue resolution</h2></div>
         <div class="prose">
           <p>
-            One modified amino acid can switch a protein on or off, move it to another part of the cell, or contribute to
-            disease. Experiments can find these sites, but not for every residue in every protein. I build language
-            models that can help fill in the rest.
-          </p>
-          <p>
-            I am a PhD candidate at
-            <a href="https://www.rit.edu/" target="_blank" rel="noopener">Rochester Institute of Technology</a>, working at
-            the intersection of <b>bioinformatics, natural language processing (NLP) and deep learning</b>. Protein
-            language models are large language models (LLMs) trained on millions of protein sequences instead of text.
-            I work on making them precise about a single residue, which takes fine-grained localization and an
-            understanding of both local and global context.
-          </p>
-          <p>
-            To do that, I give the model a fuller view of each site: its neighbors, the whole sequence, the codons that
-            encode it and the structure around it. I fine-tune generative LLMs into classifiers with LoRA, and use
-            attention and SHAP to see what they have learned. I am now working on models that retrieve evidence, decide
-            when they need more of it, and say how sure they are.
-          </p>
-          <p>
-            Proteins are where I work on these problems, but getting large models to make precise, context-aware decisions,
-            and knowing when to trust them, matters well beyond biology.
-          </p>
-          <p>
-            I have guest-lectured on NLP and LLMs at RIT, review for journals including <i>Nature Communications</i> and
-            <i>Genome Biology</i>, and serve on the AAAI 2026 and 2027 program committees.
+            I am a PhD candidate in Computing and Information Sciences at
+            <a href="https://www.rit.edu/" target="_blank" rel="noopener">Rochester Institute of Technology</a>. I tackle
+            residue-level problems in protein bioinformatics, which require fine-grained localization and the modeling of
+            both local and global context dependencies. My research centers on the effective adaptation of protein
+            language models to these problems, through parameter-efficient fine-tuning (PEFT), multimodal learning across
+            amino-acid, codon and structure information, and ensemble learning to combine representations. To examine what the
+            models have learned, I use attention profile analysis and model-agnostic explainability methods such as SHAP. My current directions include retrieval-augmented
+            prediction, uncertainty quantification, learning from proximal annotations without fine-tuning, and curating
+            high-quality post-translational modification (PTM) datasets for reliable machine learning models.
+            During my undergraduate studies, I worked on spatiotemporal taxi-demand forecasting, transiting exoplanet
+            detection with stacked gradient-boosted decision trees (GBDT) trained on multiple representations of Kepler
+            light curves, and COVID-19 detection from X-ray images using deep transfer learning.
           </p>
         </div>
       </div>
       <aside class="reveal">
-        <div class="side-card" id="education" data-jump="Education">
+        <div class="side-card" id="education">
           <h3>Education</h3>
           <ul class="edu">
             <li><span class="ic"><i class="fa-solid fa-graduation-cap"></i></span><div><b>PhD, Computing &amp; Information Sciences</b><span>Rochester Institute of Technology · 2024 – present</span></div></li>
@@ -100,40 +87,89 @@
             <li><span class="ic"><i class="fa-solid fa-graduation-cap"></i></span><div><b>BTech, Computer Science &amp; Engineering</b><span>NIT Bhopal · 2017 – 2021</span></div></li>
           </ul>
         </div>
-        <div class="side-card" id="interests" data-jump="Research interests">
-          <h3>Research interests</h3>
-          <ul class="interests">
-            <li>Bioinformatics</li><li>Natural Language Processing</li><li>Deep Learning</li><li>Large Language Models</li><li>Protein Language Models</li><li>Residue-level Prediction</li><li>Fine-tuning</li>
-            <li>Domain Adaptation</li><li>Multi-task Learning</li><li>Multimodal Learning</li>
-            <li>Retrieval-augmented Prediction</li><li>Agentic AI</li><li>Uncertainty Quantification</li>
-            <li>Explainability</li><li>PTM Datasets</li><li>Spatiotemporal Modeling</li>
-          </ul>
-        </div>
       </aside>
+      <div class="about-interests reveal" id="interests">
+        <h3>Research interests</h3>
+        <ul class="interests">
+          <li>Bioinformatics</li><li>Natural Language Processing</li><li>Deep Learning</li><li>Large Language Models</li><li>Protein Language Models</li><li>Residue-level Prediction</li><li>Fine-tuning</li>
+          <li>Domain Adaptation</li><li>Multi-task Learning</li><li>Multimodal Learning</li>
+          <li>Retrieval-augmented Prediction</li><li>Agentic AI</li><li>Uncertainty Quantification</li>
+          <li>Explainability</li><li>PTM Datasets</li><li>Spatiotemporal Modeling</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="section alt" id="news" data-jump="Recent updates">
+  <section class="section alt" id="research">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow">Research</p><h2>Current directions</h2></div>
+      </div>
+      <div class="fade-more">
+      <ul class="glance">
+        <li><i class="fa-solid fa-sliders" aria-hidden="true"></i><div><h3>Effective adaptation</h3><p>Fine-tuning, domain adaptation and multi-task learning that turn general protein language models into residue-level predictors.</p></div></li>
+        <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i><div><h3>Multimodality</h3><p>Combining amino-acid embeddings with codon, structure and evolutionary information.</p></div></li>
+        <li><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i><div><h3>Retrieval and agentic evidence</h3><p>Finding evidence for a specific residue, and letting the model decide when it needs more.</p></div></li>
+      </ul>
+      <ul class="glance peek" inert>
+        <li><i class="fa-solid fa-database" aria-hidden="true"></i><div><h3>High-quality PTM datasets</h3><p>Benchmarks with experimentally supported labels and protein-disjoint splits.</p></div></li>
+        <li><i class="fa-solid fa-chart-area" aria-hidden="true"></i><div><h3>Uncertainty quantification</h3><p>Calibrated confidence for every site, including proteins far from the training data.</p></div></li>
+        <li><i class="fa-solid fa-eye" aria-hidden="true"></i><div><h3>Interpretation and explainability</h3><p>Tracing a prediction back to residues and features with attention and SHAP.</p></div></li>
+      </ul>
+      <a class="see-more" href="research.html"><span class="btn">See more research<i class="fa-solid fa-arrow-right"></i></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="selected">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Publications</p><h2>Selected publications</h2></div></div>
+      <div class="fade-more">
+        <div data-featured></div>
+        <a class="see-more" href="publications.html"><span class="btn">See more publications<i class="fa-solid fa-arrow-right"></i></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="news">
     <div class="container">
       <div class="section-head reveal">
         <div><p class="eyebrow">News</p><h2>Recent updates</h2></div>
-        <a class="link-arrow" href="news.html">All news<i class="fa-solid fa-arrow-right"></i></a>
       </div>
-      <div class="news-card reveal" data-news data-limit="7"></div>
+      <div class="fade-more">
+        <div class="news-card" data-news data-limit="5"></div>
+        <a class="see-more" href="news.html"><span class="btn">See more updates<i class="fa-solid fa-arrow-right"></i></span></a>
+      </div>
     </div>
   </section>
 
-  <!-- HIDDEN: Featured publications. To show it again, delete this line and the "END HIDDEN: Featured publications" line.
-  <section class="section" id="selected">
-    <div class="container">
-      <div class="section-head reveal">
-        <div><p class="eyebrow">Selected work</p><h2>Featured publications</h2></div>
-        <a class="link-arrow" href="publications.html">All publications<i class="fa-solid fa-arrow-right"></i></a>
+  <section class="section" id="highlights">
+    <div class="container two-col">
+      <div>
+        <div class="section-head">
+          <div><p class="eyebrow">Conferences</p><h2>Talks</h2></div>
+        </div>
+        <div class="fade-more">
+          <ul class="award-list" data-top-talks></ul>
+          <a class="see-more" href="publications.html#presentations"><span class="btn">See more talks<i class="fa-solid fa-arrow-right"></i></span></a>
+        </div>
       </div>
-      <div class="feature-grid" data-featured></div>
+      <div>
+        <div class="section-head">
+          <div><p class="eyebrow">Recognition</p><h2>Grants &amp; awards</h2></div>
+        </div>
+        <div class="fade-more">
+        <ul class="award-list">
+          <li><span class="ic"><i class="fa-solid fa-trophy"></i></span><div><b>ISMB Conference Fellowship</b><span>ISCB through the National Science Foundation (NSF), for presenting at ISMB 2026</span></div><span class="yr">2026</span></li>
+          <li><span class="ic"><i class="fa-solid fa-microchip"></i></span><div><b>Empire AI Research Grant (AI compute)</b><span>New York State, major contribution, for an efficient LLM for protein sequence representation</span></div><span class="yr">2026</span></li>
+          <li><span class="ic"><i class="fa-solid fa-award"></i></span><div><b>Fully Funded Master's Grant</b><span>College of Computing, Michigan Technological University</span></div><span class="yr">2022–24</span></li>
+          <li class="peek" inert><span class="ic"><i class="fa-solid fa-medal"></i></span><div><b>DASA Scholarship</b><span>Government of India, merit-based scholarship for undergraduate study at NITs and IIITs</span></div><span class="yr">2017–21</span></li>
+        </ul>
+          <a class="see-more" href="experience.html#awards"><span class="btn">See more awards<i class="fa-solid fa-arrow-right"></i></span></a>
+        </div>
+      </div>
     </div>
   </section>
-  END HIDDEN: Featured publications -->
 </main>
 </body>
 </html>
