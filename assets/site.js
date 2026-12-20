@@ -46,7 +46,7 @@
 
   function header() {
     const links = PAGES.map(([href, label]) =>
-      `<li><a href="${href}"${href === here ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`).join("");
+      `<li><a href="${href}"${href === here ? ' class="active" aria-current="page"' : ""}>${label.replace(/ &.*/, m => `<span class="nav-long">${esc(m)}</span>`)}</a></li>`).join("");
     const el = document.createElement("header");
     el.className = "topnav";
     el.innerHTML = `

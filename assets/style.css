@@ -655,6 +655,20 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
 [id] { scroll-margin-top: 92px; }
 .section[id] { scroll-margin-top: 44px; }
 
+/* phones only: the whole menu sits in its own row under the name */
+@media (max-width: 600px) {
+  .nav-toggle { display: none; }
+  .topnav { padding-bottom: 48px; }
+  .topnav nav { display: block; top: 64px; padding: 0 8px; background: none; border: 0; box-shadow: none; overflow-x: auto; scrollbar-width: none; }
+  .topnav nav::-webkit-scrollbar { display: none; }
+  .topnav nav ul { flex-direction: row; justify-content: space-between; gap: 0; }
+  /* text scales with the screen so all six links fit in one row */
+  .topnav nav a { padding: 11px 1vw; font-size: clamp(.62rem, 3.2vw, .88rem); }
+  .nav-long { display: none; }
+  [id] { scroll-margin-top: 140px; }
+  .section[id] { scroll-margin-top: 92px; }
+}
+
 /* ---------- Service ---------- */
 .svc { grid-template-columns: 230px 1fr; gap: 24px 28px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .svc dt { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: baseline; }
