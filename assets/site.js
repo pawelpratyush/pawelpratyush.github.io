@@ -83,6 +83,7 @@
       <a href="mailto:${SITE.email}" aria-label="Email" title="Email"><i class="fa-regular fa-envelope"></i></a>
       <a href="${SITE.scholar}" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
       <a href="${SITE.orcid}" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid"></i></a>
+      <a href="${SITE.researchgate}" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate"></i></a>
       <a href="${SITE.github}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
       <a href="${SITE.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>`;
   }
@@ -210,7 +211,7 @@
           return `<article class="pub" data-first="${isFirst(p)}" data-hay="${esc(hay)}">${figure(p, true)}
             <div>
               <div class="sel-meta"><span>${esc(p.venue)}, ${p.year}</span>${isFirst(p) ? '<span class="tag t-first">First author</span>' : ""}</div>
-              <h3><a href="${link}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+              <h3>${link !== "#" ? `<a href="${link}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
               <p class="authors">${bold(p.authors)}</p>
               ${p.blurb ? `<p class="blurb">${esc(p.blurb)}</p>` : ""}
               <div class="pub-actions">
