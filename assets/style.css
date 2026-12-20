@@ -393,28 +393,11 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
     radial-gradient(460px 320px at 62% 115%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 72%),
     var(--bg-soft);
 }
-.page-hero .container { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: center; min-height: 290px; padding-top: 36px; padding-bottom: 36px; }
+.page-hero .container { padding-top: 52px; padding-bottom: 48px; }
 .page-hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.14; font-weight: 600; letter-spacing: -.022em; margin-bottom: 14px; text-wrap: balance; }
-.page-hero p { margin: 0; font-size: 1.08rem; color: var(--ink-2); max-width: 600px; }
+.page-hero p { margin: 0; font-size: 1.08rem; color: var(--ink-2); max-width: 720px; }
 .page-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.page-art { display: block; width: 100%; height: auto; overflow: visible; }
-.page-art .link { fill: none; stroke: color-mix(in srgb, var(--accent) 38%, var(--bg-soft)); stroke-width: 2.5; stroke-linejoin: round; }
-.page-art .bead { fill: color-mix(in srgb, var(--accent) 42%, var(--bg-soft)); }
-.page-art .mid { fill: var(--accent); }
-.page-art .focus { fill: var(--accent-2); }
-.page-art .halo { fill: color-mix(in srgb, var(--accent-2) 16%, transparent); stroke: var(--accent-2); stroke-width: 1.5; }
-.page-art .arc { fill: none; stroke: var(--accent-2); stroke-linecap: round; }
-.page-art .sheet { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; filter: drop-shadow(0 8px 14px rgba(15, 23, 42, .09)); }
-.page-art .fig { fill: var(--accent-soft); }
-.page-art .ttl { fill: color-mix(in srgb, var(--ink) 62%, var(--surface)); }
-.page-art .txt { fill: color-mix(in srgb, var(--muted) 34%, var(--surface)); }
-.page-art .dot { fill: var(--surface); stroke-width: 3.5; }
-.page-art text { font: 500 13px var(--sans); fill: var(--muted); text-anchor: middle; }
-.page-art .yr { font-weight: 600; font-size: 14px; fill: var(--ink); }
-@media (max-width: 900px) {
-  .page-art { display: none; }
-  .page-hero .container { grid-template-columns: 1fr; min-height: 0; }
-}
+@media (max-width: 600px) { .page-hero .container { padding-top: 36px; padding-bottom: 36px; } }
 
 /* ---------- Research ---------- */
 .dir-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }

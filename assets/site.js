@@ -341,70 +341,10 @@
     talks: () => TALKS.length
   };
 
-  /* ---------- page banners ---------- */
-  // Decorative drawing on the right of each page title, built from the bead chain in the logo.
-  const BANNERS = {
-    // attention from one residue to the rest of the sequence
-    research() {
-      const pts = Array.from({ length: 17 }, (_, i) => ({ x: 22 + i * 23.5, y: 176 + Math.sin(i * .8) * 13 })), f = pts[9];
-      const arcs = [[1, .3], [3, .75], [6, .45], [12, .9], [14, .35], [16, .6]].map(([i, w]) => {
-        const p = pts[i], top = 168 - Math.abs(p.x - f.x) * .86;
-        return `<path class="arc" style="opacity:${w}" stroke-width="${1 + w * 2}" d="M${f.x} ${f.y} C${f.x} ${top} ${p.x} ${top} ${p.x} ${p.y}"/>`;
-      }).join("");
-      return arcs + `<polyline class="link" points="${pts.map(p => `${p.x},${p.y.toFixed(1)}`).join(" ")}"/>` +
-        pts.map((p, i) => `<circle class="${[3, 12, 16].includes(i) ? "bead mid" : "bead"}" cx="${p.x}" cy="${p.y.toFixed(1)}" r="6.5"/>`).join("") +
-        `<circle class="halo" cx="${f.x}" cy="${f.y}" r="19"/><circle class="focus" cx="${f.x}" cy="${f.y}" r="10"/>`;
-    },
-    // a fan of papers
-    publications() {
-      const lines = (y, ws) => ws.map((w, i) => `<rect class="txt" x="22" y="${y + i * 12}" width="${w}" height="4" rx="2"/>`).join("");
-      const sheet = (turn, inner) => `<g transform="translate(212 118) rotate(${turn} 0 90) translate(-66 -92)"><rect class="sheet" width="132" height="176" rx="9"/>${inner}</g>`;
-      const beads = [[34, 74], [50, 62], [66, 70], [82, 56], [98, 64]];
-      const front = `<rect class="ttl" x="22" y="20" width="72" height="7" rx="3.5"/><rect class="fig" x="22" y="40" width="88" height="50" rx="6"/>` +
-        `<polyline class="link" points="${beads.map(b => b.join()).join(" ")}"/>` +
-        beads.map((b, i) => `<circle class="${i === 3 ? "focus" : "bead"}" cx="${b[0]}" cy="${b[1]}" r="${i === 3 ? 6 : 4.5}"/>`).join("") + lines(104, [88, 80, 88, 70, 46]);
-      return sheet(-19, lines(22, [50])) + sheet(19, lines(22, [50])) + sheet(0, front);
-    },
-    // updates along a timeline
-    news() {
-      const rows = [["publication", 112, 70], ["talk", 84, 96], ["grant", 124, 58], ["award", 96, 82]];
-      return `<line class="link" x1="92" y1="6" x2="92" y2="214"/>` + rows.map(([type, a, b], i) => {
-        const y = 32 + i * 52;
-        return `<g style="opacity:${1 - i * .2}"><circle class="dot" style="stroke:var(--c-${type})" cx="92" cy="${y}" r="7.5"/>
-          <rect class="sheet" x="120" y="${y - 20}" width="250" height="40" rx="10"/>
-          <rect x="136" y="${y - 5}" width="34" height="10" rx="5" style="fill:var(--c-${type});opacity:.75"/>
-          <rect class="ttl" x="182" y="${y - 9}" width="${a}" height="6" rx="3"/><rect class="txt" x="182" y="${y + 4}" width="${b}" height="4" rx="2"/></g>`;
-      }).join("");
-    },
-    // the path so far
-    experience() {
-      const stops = [[62, 172, "2017", "NIT Bhopal"], [208, 122, "2022", "Michigan Tech"], [354, 62, "2024", "RIT"]];
-      const at = t => { // smooth curve through the three stops
-        const k = t < .5 ? 0 : 1, u = (t - k * .5) * 2, [a, b] = [stops[k], stops[k + 1]];
-        return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * (u * u * (3 - 2 * u))];
-      };
-      const pts = Array.from({ length: 17 }, (_, i) => at(i / 16));
-      return `<polyline class="link" points="${pts.map(p => p.map(n => n.toFixed(1)).join()).join(" ")}"/>` +
-        pts.map(([x, y], i) => i % 8 ? `<circle class="bead" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/>` : "").join("") +
-        stops.map(([x, y, year, place], i) => `${i === 2 ? `<circle class="halo" cx="${x}" cy="${y}" r="21"/>` : ""}<circle class="${i === 2 ? "focus" : "bead mid"}" cx="${x}" cy="${y}" r="11"/>
-          <text class="yr" x="${x}" y="${y - 30}">${year}</text><text x="${x}" y="${y + 38}">${place}</text>`).join("");
-    }
-  };
-  function banner(target) {
-    const art = BANNERS[target.dataset.banner];
-    if (!art) return;
-    const box = target.querySelector(".container"), text = document.createElement("div");
-    text.className = "page-text";
-    text.append(...box.childNodes);
-    box.append(text);
-    box.insertAdjacentHTML("beforeend", `<svg class="page-art" viewBox="0 0 420 220" aria-hidden="true" focusable="false">${art()}</svg>`);
-  }
-
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     header();
     footer();
-    document.querySelectorAll("[data-banner]").forEach(banner);
     document.querySelectorAll("[data-portrait]").forEach(portrait);
     document.querySelectorAll("[data-social]").forEach(socialButtons);
     document.querySelectorAll("[data-news]").forEach(renderNews);
