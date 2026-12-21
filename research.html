@@ -30,7 +30,7 @@
   </section>
 
   <nav class="jump" aria-label="On this page">
-    <div class="container"><ul><li><a href="#directions">Current directions</a></li><li><a href="#tasks">Prediction tasks</a></li><li><a href="#skills">Methods &amp; tools</a></li><li><a href="#collaborations">Collaborations</a></li></ul></div>
+    <div class="container"><ul><li><a href="#directions">Current directions</a></li><li><a href="#tasks">Prediction tasks</a></li><li><a href="#skills">Skills &amp; tools</a></li><li><a href="#collaborations">Collaborations</a></li></ul></div>
   </nav>
   <section class="section" id="directions">
     <div class="container">
@@ -39,7 +39,7 @@
       <div class="dir-grid">
 
         <article class="dir core reveal">
-          <div class="core-head"><span class="ic"><i class="fa-solid fa-sliders"></i></span><div>
+          <div class="core-head"><div>
             <h3>Effective adaptation of pLMs</h3>
             <p>Models such as ProtT5 and ESM-2 already encode rich per-residue context, but they are not optimized for site-specific decisions,
               and labels for any one residue-level task are sparse and heavily imbalanced. The core question is what to extract, how much of the
@@ -54,22 +54,22 @@
           </div>
         </article>
 
-        <article class="dir reveal"><span class="ic"><i class="fa-solid fa-layer-group"></i></span><div>
+        <article class="dir reveal"><div>
           <h3>Multimodality</h3>
           <p>Aligning amino-acid embeddings position by position with codon-level, structure-aware and evolutionary representations, and exploring representation fusion approaches that add information a sequence-only model lacks.</p></div></article>
-        <article class="dir reveal"><span class="ic"><i class="fa-solid fa-magnifying-glass-chart"></i></span><div>
+        <article class="dir reveal"><div>
           <h3>Retrieval-augmented prediction</h3>
           <p>Retrieving evidence for a specific residue, such as domains, motifs, homologous regions and the literature, then weighting it by relevance and reliability while keeping the answer itself from leaking in.</p></div></article>
-        <article class="dir reveal"><span class="ic"><i class="fa-solid fa-robot"></i></span><div>
+        <article class="dir reveal"><div>
           <h3>Agentic evidence acquisition</h3>
           <p>Letting the model decide when a site needs more evidence, which database or tool to consult, and how to refine the query before it commits to a prediction.</p></div></article>
-        <article class="dir reveal"><span class="ic"><i class="fa-solid fa-database"></i></span><div>
+        <article class="dir reveal"><div>
           <h3>High-quality PTM datasets</h3>
           <p>An unannotated residue is not a confirmed negative. I work on benchmarks with experimentally supported labels, explicit levels of annotation fidelity, and protein-disjoint, redundancy-controlled splits.</p></div></article>
-        <article class="dir reveal"><span class="ic"><i class="fa-solid fa-chart-area"></i></span><div>
+        <article class="dir reveal"><div>
           <h3>Uncertainty quantification</h3>
           <p>Calibrated confidence for every site, and how it changes when labels are noisy, evidence is missing, or a protein lies far from the training data.</p></div></article>
-        <article class="dir reveal"><span class="ic"><i class="fa-solid fa-eye"></i></span><div>
+        <article class="dir reveal"><div>
           <h3>Interpretation &amp; explainability</h3>
           <p>Tracing a prediction back to residues and embedding features through transformer attention, SHAP attribution, and controlled interventions on the model's inputs.</p></div></article>
       </div>
@@ -143,7 +143,7 @@
 
   <section class="section" id="skills">
     <div class="container">
-      <div class="section-head reveal"><div><p class="eyebrow">Toolkit</p><h2>Methods &amp; tools</h2></div></div>
+      <div class="section-head reveal"><div><p class="eyebrow">Toolkit</p><h2>Skills &amp; tools</h2></div></div>
       <dl class="kv reveal">
         <dt>Programming</dt><dd class="skill-tags"><span>Python</span><span>C/C++</span><span>GNU Bash</span></dd>
         <dt>ML frameworks</dt><dd class="skill-tags"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>Hugging Face Transformers</span><span>Scikit-Learn</span><span>imbalanced-learn</span><span>Qiskit</span></dd>

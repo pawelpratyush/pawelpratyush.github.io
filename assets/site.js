@@ -136,7 +136,15 @@
         a.classList.toggle("on", on);
         if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
+      // on narrow screens the links scroll sideways: keep the current one in view
+      const ul = bar.querySelector("ul"), on = bar.querySelector("a.on");
+      if (ul && on && ul.scrollWidth > ul.clientWidth && on !== shown) {
+        shown = on;
+        const r = on.getBoundingClientRect(), u = ul.getBoundingClientRect();
+        ul.scrollTo({ left: ul.scrollLeft + r.left - u.left - (u.width - r.width) / 2, behavior: "smooth" });
+      }
     };
+    let shown = null;
     addEventListener("scroll", update, { passive: true });
     addEventListener("resize", update);
     update();
