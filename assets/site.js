@@ -166,10 +166,12 @@
   }
 
   // Figure from the paper, on a white panel at the top of its card. Opens full size.
+  // caption = true on the Publications page; the home cards use f.home (a single figure) when given.
   function figure(p, caption) {
     const f = p.fig;
     if (!f) return "";
-    return `<figure class="pub-fig"><a href="${f.src}" target="_blank" rel="noopener" title="${esc(f.note)}. Click to enlarge."><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(f.alt)}" loading="lazy"></a>${
+    const src = !caption && f.home ? f.home : f.src;
+    return `<figure class="pub-fig"><a href="${src}" target="_blank" rel="noopener" title="${esc(f.note)}. Click to enlarge."><img src="${src}"${caption || !f.home ? ` width="${f.w}" height="${f.h}"` : ""} alt="${esc(f.alt)}" loading="lazy"></a>${
       caption ? `<figcaption>${esc(f.note)}</figcaption>` : ""}</figure>`;
   }
 
@@ -210,11 +212,11 @@
           const hay = (p.title + " " + plain(p.authors) + " " + p.venue).toLowerCase();
           return `<article class="pub" data-first="${isFirst(p)}" data-hay="${esc(hay)}">${figure(p, true)}
             <div>
-              <div class="sel-meta"><span>${esc(p.venue)}, ${p.year}</span>${isFirst(p) ? '<span class="tag t-first">First author</span>' : ""}</div>
+              <div class="sel-meta"><span>${esc(p.venue)}, ${p.year}</span><span class="tags">${p.review ? '<span class="tag t-review">Under review</span>' : ""}${isFirst(p) ? '<span class="tag t-first">First author</span>' : ""}</span></div>
               <h3>${link !== "#" ? `<a href="${link}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
               <p class="authors">${bold(p.authors)}</p>
               ${p.blurb ? `<p class="blurb">${esc(p.blurb)}</p>` : ""}
-              ${p.key ? `<p class="key"><i class="fa-solid fa-star" aria-hidden="true"></i><b>Key contribution:</b> ${esc(p.key)}</p>` : ""}
+              ${p.key ? `<p class="key"><i class="fa-solid fa-star" aria-hidden="true"></i><b>Key contribution:</b> ${esc(p.key)}${p.keyRef ? ` (<a href="https://doi.org/${p.keyRef[1]}" target="_blank" rel="noopener">${esc(p.keyRef[0])}</a>).` : ""}</p>` : ""}
               <div class="pub-actions">
                 ${p.doi ? `<a class="btn-sm" href="${link}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> DOI</a>` : ""}
                 ${p.pdf ? `<a class="btn-sm" href="${p.pdf}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> PDF</a>` : ""}
