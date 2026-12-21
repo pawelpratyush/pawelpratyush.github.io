@@ -4,7 +4,7 @@
     ["index.html", "About"],
     ["news.html", "News"],
     ["research.html", "Research"],
-    ["publications.html", "Publications"],
+    ["publications.html", "Publications & Conferences"],
     ["experience.html", "Experience"],
     ["awards.html", "Awards & Service"]
   ];
