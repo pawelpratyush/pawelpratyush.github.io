@@ -6,7 +6,8 @@
     ["research.html", "Research"],
     ["publications.html", "Publications & Conferences"],
     ["experience.html", "Experience"],
-    ["awards.html", "Awards & Service"]
+    ["awards.html", "Awards & Service"],
+    ["contact.html", "Contact"]
   ];
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -121,6 +122,26 @@
     target.innerHTML = socialLinks().replace(/<a /g, '<a class="btn btn-icon" ');
   }
 
+  /* ---------- "On this page" jump bar: highlight the section in view ---------- */
+  function jumpBar(bar) {
+    const links = [...bar.querySelectorAll('a[href^="#"]')];
+    const secs = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    const update = () => {
+      const line = bar.getBoundingClientRect().bottom + 40;
+      let cur = secs[0];
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= line) cur = s; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1];
+      links.forEach(a => {
+        const on = cur && a.getAttribute("href") === "#" + cur.id;
+        a.classList.toggle("on", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
+
   /* ---------- "See more" bands (About page) ---------- */
   // The last item of a preview list is only a hint that there is more: it is clipped, fades out
   // behind the .see-more link, and is skipped by keyboards and screen readers.
@@ -172,7 +193,7 @@
     if (!f) return "";
     const src = !caption && f.home ? f.home : f.src;
     return `<figure class="pub-fig"><a href="${src}" target="_blank" rel="noopener" title="${esc(f.note)}. Click to enlarge."><img src="${src}"${caption || !f.home ? ` width="${f.w}" height="${f.h}"` : ""} alt="${esc(f.alt)}" loading="lazy"></a>${
-      caption ? `<figcaption>${esc(f.note)}</figcaption>` : ""}</figure>`;
+      caption ? `<figcaption>${f.cap ? `<span class="fig-cap">${esc(f.cap)}</span>` : ""}<span class="fig-credit">${esc(f.note)}</span></figcaption>` : ""}</figure>`;
   }
 
   /* ---------- selected publications (About page) ---------- */
@@ -355,6 +376,13 @@
     document.querySelectorAll("[data-news]").forEach(renderNews);
     document.querySelectorAll("[data-featured]").forEach(renderFeatured);
     document.querySelectorAll("[data-pubs]").forEach(renderPubs);
+    document.querySelectorAll(".jump").forEach(jumpBar);
+    // Contact page: fill links and text from SITE so they stay in one place.
+    document.querySelectorAll("[data-site-href]").forEach(a => {
+      const k = a.dataset.siteHref, v = SITE[k];
+      if (v) a.href = k.startsWith("email") ? `mailto:${v}` : k === "phone" ? `tel:${v}` : v;
+    });
+    document.querySelectorAll("[data-site-text]").forEach(el => { const v = SITE[el.dataset.siteText]; if (v) el.textContent = v; });
     document.querySelectorAll("[data-talks]").forEach(renderTalks);
     document.querySelectorAll("[data-top-talks]").forEach(renderTopTalks);
     document.querySelectorAll("[data-tasks]").forEach(renderTasks);
