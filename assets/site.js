@@ -180,14 +180,14 @@
       if (!p) return "";
       const venue = p.venue.split(",")[0].replace(/\s+\d.*$/, "");
       return `<article class="pub">${figure(p)}
-        <div class="sel-meta"><span>${esc(venue)} · ${p.year}</span>${isFirst(p) ? '<span class="tag t-first">First author</span>' : ""}</div>
+        <div class="sel-meta"><span>${esc(venue)} · ${p.year}</span></div>
         <h3><a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">${esc(f.name || p.title.split(":")[0])}</a></h3>
         <p>${esc(p.blurb || "")}</p>
       </article>`;
     };
     target.innerHTML = `
       <div class="sel-grid">${FEATURED.slice(0, SELECTED_SHOWN).map(card).join("")}</div>
-      <div class="sel-grid peek" inert>${FEATURED.slice(SELECTED_SHOWN, SELECTED_SHOWN + 2).map(card).join("")}</div>`;
+      <div class="sel-grid peek" inert>${FEATURED.slice(SELECTED_SHOWN, SELECTED_SHOWN * 2).map(card).join("")}</div>`;
   }
 
   /* ---------- publications ---------- */
@@ -214,6 +214,7 @@
               <h3>${link !== "#" ? `<a href="${link}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
               <p class="authors">${bold(p.authors)}</p>
               ${p.blurb ? `<p class="blurb">${esc(p.blurb)}</p>` : ""}
+              ${p.key ? `<p class="key"><i class="fa-solid fa-star" aria-hidden="true"></i><b>Key contribution:</b> ${esc(p.key)}</p>` : ""}
               <div class="pub-actions">
                 ${p.doi ? `<a class="btn-sm" href="${link}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> DOI</a>` : ""}
                 ${p.pdf ? `<a class="btn-sm" href="${p.pdf}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> PDF</a>` : ""}

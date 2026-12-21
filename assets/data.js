@@ -11,7 +11,7 @@ const SITE = {
   orcid: "https://orcid.org/0000-0002-4210-1200",
   researchgate: "https://www.researchgate.net/profile/Pawel-Pratyush-2",
   github: "https://github.com/pawelpratyush",
-  linkedin: "https://www.linkedin.com/in/pawel-pratyush",
+  linkedin: "https://www.linkedin.com/in/pawel-pratyush-35624222a",
   cv: "cv.pdf",            // drop your CV PDF next to index.html with this name
   photo: "images/profile.jpg" // drop your photo here; initials are shown until then
 };
@@ -25,7 +25,7 @@ const NEWS = [
   { date: "2026-12", type: "milestone",
     html: `Defended my <b>PhD proposal</b> at <b>RIT</b>: <i>Toward Effective and Reliable Adaptation of Protein LLMs for Residue-level Prediction</i>.` },
   { date: "2026-08", type: "publication",
-    html: `Can a model built to <b>generate</b> proteins learn to <b>read</b> them one residue at a time? Our new bioRxiv preprint, <a href="https://doi.org/10.64898/2026.08.24.746791" target="_blank" rel="noopener">TaHL-PTM</a>, fine-tunes generative protein LLMs to pinpoint modification sites across six tasks.` },
+    html: `Can a model built to <b>generate</b> proteins learn to <b>read</b> them one residue at a time? Our new bioRxiv preprint, <a href="https://doi.org/10.64898/2026.08.24.746791" target="_blank" rel="noopener">TaHL-PTM</a>, introduces <b>discriminatively guided fine-tuning</b> of generative protein LLMs, with robust prompting that yields stable site representations in token space, to pinpoint modification sites across six tasks.` },
   { date: "2026-08", type: "publication",
     html: `Submitted a book chapter to <b>Tools and Databases for Protein Bioinformatics</b> (Methods in Molecular Biology, Springer): a practical guide to PTM site prediction with <b>CaLMPhosKAN</b> and <b>LMCrot</b>.` },
   { date: "2026-07", type: "talk",
@@ -55,7 +55,7 @@ const NEWS = [
   { date: "2025-05", type: "publication",
     html: `Sequence tells only part of the story. <a href="https://doi.org/10.1093/bib/bbaf245" target="_blank" rel="noopener">PLM-DBPs</a>, now in <b>Briefings in Bioinformatics</b>, adds <b>structure-aware</b> representations to find DNA-binding proteins in plants.` },
   { date: "2025-03", type: "publication",
-    html: `Codons carry signal that amino acids alone leave out. My first-author paper <a href="https://doi.org/10.1093/bioinformatics/btaf124" target="_blank" rel="noopener">CaLMPhosKAN</a>, now in <b>Bioinformatics</b>, brings the two together with a wavelet-based Kolmogorov–Arnold network to predict phosphorylation sites.` },
+    html: `Codons carry signal that amino acids alone leave out. My first-author paper <a href="https://doi.org/10.1093/bioinformatics/btaf124" target="_blank" rel="noopener">CaLMPhosKAN</a>, now in <b>Bioinformatics</b>, brings the two together with a wavelet-based Kolmogorov–Arnold network to predict phosphorylation sites. To our knowledge, it is the <b>first use of codon-aware embeddings</b> for residue-level prediction, backed by a reverse-translation and verification protocol that matches each codon sequence one-to-one with its amino-acid sequence.` },
   { date: "2025-01", type: "talk",
     html: `What can codons reveal about phosphorylation? Gave an <b>oral presentation</b> at the <b>AMS Joint Mathematics Meetings 2025</b> in Seattle on using codon-aware embeddings to find out.` },
   { date: "2025-01", type: "talk",
@@ -75,11 +75,11 @@ const NEWS = [
   { date: "2024", type: "teaching",
     html: `Served as a <b>Teaching Assistant</b> for Advanced Data Mining (CS 5831) at Michigan Tech in Spring 2024.` },
   { date: "2024-04", type: "publication",
-    html: `How should a protein language model represent a single site? My first-author paper <a href="https://doi.org/10.1093/bioinformatics/btae290" target="_blank" rel="noopener">LMCrot</a>, now in <b>Bioinformatics</b>, predicts crotonylation sites using window-level embeddings that retain global context. It is also <b>interpretable</b>: attention weights and SHAP values reveal what drives its predictions.` },
+    html: `How should a protein language model represent a single site? My first-author paper <a href="https://doi.org/10.1093/bioinformatics/btae290" target="_blank" rel="noopener">LMCrot</a>, now in <b>Bioinformatics</b>, predicts crotonylation sites with a <b>window-level embedding strategy that retains global context</b>, applicable to any residue-level task. It is also <b>interpretable</b>: attention weights and SHAP values reveal what drives its predictions.` },
   { date: "2023-12", type: "milestone",
     html: `Passed my <b>qualifying exam</b> at <b>Michigan Tech</b>.` },
   { date: "2023-11", type: "publication",
-    html: `Are three protein language models better than one? For O-GlcNAc sites, mostly yes. <a href="https://doi.org/10.3390/ijms242116000" target="_blank" rel="noopener">Our study</a> in the <b>International Journal of Molecular Sciences</b> combines the decisions of Ankh, ESM-2 and ProtT5.` },
+    html: `Are three protein language models better than one? For O-GlcNAc sites, mostly yes. <a href="https://doi.org/10.3390/ijms242116000" target="_blank" rel="noopener">Our study</a> in the <b>International Journal of Molecular Sciences</b> combines the decisions of Ankh, ESM-2 and ProtT5. To our knowledge, it is the <b>first to show the benefits of ensembling multiple protein language models</b> for PTM site prediction.` },
   { date: "2023-10", type: "talk",
     html: `Presented a poster at <a href="https://www.mtu.edu/icc/events/computing-mtu-showcase/showcase-ai/ai-poster-session/" target="_blank" rel="noopener"><b>Showcase [AI]</b></a> at Michigan Tech on PTM site prediction with an explainable protein language model.` },
   { date: "2023-07", type: "talk",
@@ -93,7 +93,7 @@ const NEWS = [
   { date: "2023-02", type: "publication",
     html: `My first journal paper as lead author is out! <a href="https://doi.org/10.1186/s12859-023-05164-9" target="_blank" rel="noopener">pLMSNOSite</a> in <b>BMC Bioinformatics</b> fuses locally learned, supervised static embeddings with global contextualized embeddings from a protein language model to find S-nitrosylation sites.` },
   { date: "2022-10", type: "publication",
-    html: `Where it all started: <a href="https://doi.org/10.1038/s41598-022-21366-2" target="_blank" rel="noopener">LMSuccSite</a>, now in <b>Scientific Reports</b>, brings protein language model embeddings to the prediction of succinylation sites.` },
+    html: `Where it all started: <a href="https://doi.org/10.1038/s41598-022-21366-2" target="_blank" rel="noopener">LMSuccSite</a>, now in <b>Scientific Reports</b>, is arguably one of the <b>first uses of protein language models for residue-level prediction</b>, and to our knowledge the first for PTM sites, starting with succinylation.` },
   { date: "2022-10", type: "talk",
     html: `Presented a poster at the <a href="https://www.mtu.edu/icc/events/computing-mtu-showcase/fall-2022/" target="_blank" rel="noopener"><b>Computing[MTU] Showcase</b></a> at Michigan Tech on PTM site prediction using protein language model embeddings.` },
   { date: "2022-07", type: "publication",
@@ -124,6 +124,7 @@ const PUBLICATIONS = [
     authors: "Prasain B., **Pratyush P.**, Schulze S., KC D.B.",
     venue: "bioRxiv preprint", doi: "10.64898/2026.08.24.746791",
     fig: { src: "images/papers/tahl-ptm.webp", w: 1800, h: 837, alt: "Training framework of TaHL-PTM: prompt formulation, low-rank adaptation of a causal protein language model, a discriminative classification head and a site-directed loss", note: "Fig. 1 of the preprint, CC BY-NC-ND 4.0" },
+    key: "Discriminatively guided fine-tuning of generative protein language models for general PTM prediction, with robust prompting that yields stable site representations in token space.",
     blurb: "Fine-tunes decoder-only, generative protein language models to classify individual residues, across six modification tasks." },
   { year: 2026, type: "chapter",
     title: "PTM Prediction in Proteins with CaLMPhosKAN and LMCrot: Multi-Source Representation Fusion and Extended Context from Protein Embeddings",
@@ -146,6 +147,7 @@ const PUBLICATIONS = [
     title: "CaLMPhosKAN: Prediction of General Phosphorylation Sites in Proteins via Fusion of Codon-Aware Embeddings with Amino Acid-Aware Embeddings and Wavelet-based Kolmogorov–Arnold Network",
     authors: "**Pratyush P.**, Carrier C., Pokharel S., Ismail H., Chaudhari M., KC D.B.",
     venue: "Bioinformatics, Vol. 41, Issue 4", doi: "10.1093/bioinformatics/btaf124",
+    key: "To our knowledge, the first use of codon-aware embeddings for residue-level prediction, with a reverse-translation and verification protocol that guarantees one-to-one correspondence between codon and amino-acid sequences.",
     blurb: "Fuses codon-aware and amino-acid-aware embeddings with a wavelet-based Kolmogorov–Arnold Network to predict phosphorylation sites.",
     fig: { src: "images/papers/calmphoskan.webp", w: 1800, h: 932, alt: "Architecture of CaLMPhosKAN: codon-aware and amino-acid-aware embeddings are fused, then passed to a Conv-BiGRU and a Kolmogorov–Arnold Network", note: "Fig. 1c of the paper, CC BY 4.0" },
     code: "https://github.com/KCLabMTU/CaLMPhosKAN" },
@@ -181,6 +183,7 @@ const PUBLICATIONS = [
     title: "LMCrot: An enhanced protein crotonylation site predictor by leveraging an interpretable window-level embedding from a transformer-based protein language model",
     authors: "**Pratyush P.**, Bahmani S., Pokharel S., Ismail H., KC D.B.",
     venue: "Bioinformatics, Vol. 40, Issue 5", doi: "10.1093/bioinformatics/btae290",
+    key: "A window-level embedding strategy that keeps global protein context, applicable to any residue-level task.",
     blurb: "Predicts crotonylation sites by fusing window-level protein language model embeddings, computed over the full-length sequence, with two local representations. Interpreted using attention weights and SHAP values.",
     fig: { src: "images/papers/lmcrot.webp", w: 1800, h: 798, alt: "Architecture of LMCrot: three base models feeding a meta-classifier", note: "Fig. 1 of the paper, CC BY 4.0" },
     code: "https://github.com/KCLabMTU/LMCrot" },
@@ -200,6 +203,7 @@ const PUBLICATIONS = [
     title: "Integrating Embeddings from Multiple Protein Language Models to Improve Protein O-GlcNAc Site Prediction",
     authors: "Pokharel S., **Pratyush P.**, Ismail H.D., Ma J., KC D.B.",
     venue: "International Journal of Molecular Sciences, 24(21), 16000", doi: "10.3390/ijms242116000",
+    key: "To our knowledge, the first to show the benefits of ensembling multiple protein language models for PTM site prediction.",
     blurb: "Combines the decisions of Ankh, ESM-2 and ProtT5 to predict O-GlcNAc sites.",
     fig: { src: "images/papers/lm-oglcnac-site.webp", w: 3082, h: 940, alt: "Left: extracting the per-residue embedding of the site of interest from a protein language model run on the full sequence. Right: model architecture, with Ankh, ESM-2 and ProtT5 classifiers combined by majority vote", note: "Figs. 2 and 4 of the paper, CC BY 4.0" } },
   { year: 2023, type: "journal",
@@ -210,6 +214,7 @@ const PUBLICATIONS = [
     title: "Improving protein succinylation sites prediction using embeddings from protein language model",
     authors: "Pokharel S., **Pratyush P.**, Heinzinger M., et al.",
     venue: "Scientific Reports 12, 16933", doi: "10.1038/s41598-022-21366-2",
+    key: "Arguably one of the first uses of protein language models for residue-level prediction, and to our knowledge the first for PTM site prediction.",
     blurb: "Brings protein language model embeddings to the prediction of succinylation sites.",
     fig: { src: "images/papers/lmsuccsite.webp", w: 2756, h: 1453, alt: "LMSuccSite: the supervised word embedding 2D-CNN module (top left), the ensemble of the 2D-CNN and ProtT5 modules feeding a meta-classifier (bottom left), and the ProtT5-based neural network (right)", note: "Figs. 1–3 of the paper, CC BY 4.0" },
     code: "https://github.com/KCLabMTU/LMSuccSite" },
@@ -281,14 +286,14 @@ const TALKS = [
 
 /* ---------------------------------------------------------------------
    FEATURED: "Selected publications" on the About page, matched by DOI.
-   The first SELECTED_SHOWN are shown in full; the rest fade out behind the "See more" band.
+   The first SELECTED_SHOWN are shown in full; the next three fade out behind the "See more" band.
    name: optional, for papers whose title does not start with the tool's name.
    --------------------------------------------------------------------- */
-const SELECTED_SHOWN = 4;
+const SELECTED_SHOWN = 3;
 const FEATURED = [
+  { doi: "10.64898/2026.08.24.746791" },
   { doi: "10.1093/bioinformatics/btaf124" },
   { doi: "10.1093/bioinformatics/btae290" },
-  { doi: "10.64898/2026.08.24.746791" },
   { doi: "10.1093/bib/bbaf245" },
   { doi: "10.1186/s12859-023-05164-9" },
   { doi: "10.1038/s41598-022-21366-2", name: "LMSuccSite" },
