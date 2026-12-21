@@ -710,6 +710,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
 .peek { height: 124px; overflow: hidden; }
 .sel-grid.peek { margin-top: 16px; }
 .glance.peek { margin-top: 32px; }
+.glance.two { grid-template-columns: repeat(2, 1fr); }
 .fade-more .news-card { padding-bottom: 0; border-bottom: 0; box-shadow: none; }
 .award-list .peek { border-bottom: 0; }
 .see-more { position: absolute; inset: auto 0 0; height: 126px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; background: linear-gradient(to bottom, color-mix(in srgb, var(--fade) 25%, transparent), var(--fade) 78%); }
@@ -717,7 +718,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
 .see-more:hover .btn { border-color: var(--accent); color: var(--accent); }
 .talk-ic.ic { color: var(--c-talk); background: color-mix(in srgb, var(--c-talk) 13%, transparent); }
 #highlights .two-col { gap: 40px; }
-@media (max-width: 900px) { .glance, .sel-grid { grid-template-columns: 1fr; } .glance { gap: 24px; } }
+@media (max-width: 900px) { .glance, .glance.two, .sel-grid { grid-template-columns: 1fr; } .glance { gap: 24px; } }
 @media (max-width: 700px) {
   .glance, .sel-grid { grid-template-columns: 1fr; }
   .glance { gap: 24px; }

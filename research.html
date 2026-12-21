@@ -45,7 +45,7 @@
               and labels for any one residue-level task are sparse and heavily imbalanced. The core question is what to extract, how much of the
               model to change, and which extra signal to share with it.</p></div></div>
           <div class="core-parts">
-            <div><h4>Representation extraction</h4><p>Choosing how to encode the site of interest: its own embedding, a window around it, or that window embedded with the full sequence in view, and combining this global context with locally learned features.</p></div>
+            <div><h4>Representation strategies</h4><p>Finding the optimal representation of the site of interest: how much local and global sequence context it should carry, and how to combine that context with locally learned features.</p></div>
             <div><h4>Fine-tuning</h4><p>Frozen embeddings, low-rank (LoRA) updates or full fine-tuning, including discriminative fine-tuning of decoder-only, generative pLMs for per-residue decisions.</p></div>
             <div><h4>Domain adaptation</h4><p>Carrying models across species, modification types and structural contexts, such as ordered and disordered regions, when training and target distributions differ.</p></div>
             <div><h4>Multi-task prediction</h4><p>Learning related residue-level tasks jointly, with shared features and controlled exchange between tasks, so that data-rich tasks support data-poor ones.</p></div>
@@ -56,7 +56,7 @@
 
         <article class="dir reveal"><span class="ic"><i class="fa-solid fa-layer-group"></i></span><div>
           <h3>Multimodality</h3>
-          <p>Aligning amino-acid embeddings position by position with codon-level, structure-aware and evolutionary representations, and testing when early, intermediate or decision-level fusion adds information that a sequence-only model lacks.</p></div></article>
+          <p>Aligning amino-acid embeddings position by position with codon-level, structure-aware and evolutionary representations, and exploring representation fusion approaches that add information a sequence-only model lacks.</p></div></article>
         <article class="dir reveal"><span class="ic"><i class="fa-solid fa-magnifying-glass-chart"></i></span><div>
           <h3>Retrieval-augmented prediction</h3>
           <p>Retrieving evidence for a specific residue, such as domains, motifs, homologous regions and the literature, then weighting it by relevance and reliability while keeping the answer itself from leaking in.</p></div></article>

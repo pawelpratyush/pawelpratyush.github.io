@@ -305,9 +305,9 @@
       </article>`).join("");
   }
 
-  // About page: the three latest first-author oral presentations, then one more fading out.
+  // About page: the two latest first-author oral presentations, then one more fading out.
   function renderTopTalks(target) {
-    const mine = TALKS.filter(isFirst), orals = mine.filter(t => t.kind === "oral").slice(0, 3);
+    const mine = TALKS.filter(isFirst), orals = mine.filter(t => t.kind === "oral").slice(0, 2);
     const where = t => t.venue.startsWith("AMS") ? t.venue.replace(/ \(.*$/, "") : (t.venue.match(/\(([A-Z]+) \d+\)$/) || [, t.venue])[1];
     target.innerHTML = orals.concat(mine.filter(t => !orals.includes(t)).slice(0, 1)).map(t => `
       <li><span class="ic talk-ic"><i class="fa-solid fa-microphone"></i></span><div><b>${esc(t.title)}</b><span>${
