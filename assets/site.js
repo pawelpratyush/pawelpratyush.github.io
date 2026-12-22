@@ -103,6 +103,41 @@
     document.body.append(el);
   }
 
+  /* ---------- CV popup: short or long ---------- */
+  // Every CV link opens this. Without it (no script, no short CV set, or a cmd/ctrl-click) the link goes to the long CV.
+  function cvPopup() {
+    const links = document.querySelectorAll('[data-cv], .nav-cv, [data-site-href="cv"]');
+    if (!SITE.cvShort || !links.length || !window.HTMLDialogElement) return;
+    const file = SITE.name.replace(/\s+/g, "_");
+    const option = (href, name, title, note) => `
+      <a class="cv-opt" href="${esc(href)}" download="${esc(name)}">
+        <span><b>${title}</b><small>${note}</small></span><i class="fa-solid fa-download" aria-hidden="true"></i>
+      </a>`;
+    const box = document.createElement("dialog");
+    box.className = "cv-box";
+    box.setAttribute("aria-labelledby", "cv-box-title");
+    box.innerHTML = `
+      <div class="cv-box-in">
+        <div class="cv-box-head">
+          <h2 id="cv-box-title">Which CV would you like?</h2>
+          <button type="button" class="cv-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        ${option(SITE.cvShort, `${file}_CV_short.pdf`, "Short CV", "A quick overview")}
+        ${option(SITE.cv, `${file}_CV.pdf`, "Long CV", "All publications, talks and service")}
+      </div>`;
+    document.body.append(box);
+    links.forEach(a => {
+      a.setAttribute("aria-haspopup", "dialog");
+      a.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        box.showModal();
+      });
+    });
+    // close on the X, on a choice, or on a click outside the box (Esc is built in)
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest(".cv-close, .cv-opt")) box.close(); });
+  }
+
   /* ---------- hero portrait + social buttons ---------- */
   function portrait(target) {
     const img = document.createElement("img");
@@ -396,6 +431,7 @@
     document.querySelectorAll("[data-tasks]").forEach(renderTasks);
     document.querySelectorAll("[data-stat]").forEach(e => { const f = STATS[e.dataset.stat]; if (f) e.textContent = f(); });
     document.querySelectorAll("[data-cv]").forEach(e => e.setAttribute("href", SITE.cv));
+    cvPopup();
     // The page is drawn by this script, so go to a linked section (page.html#section) once everything is in place.
     // Jump straight there: a smooth scroll can be cut short on a long page. Repeat once fonts and images are in.
     const target = location.hash && document.getElementById(location.hash.slice(1));

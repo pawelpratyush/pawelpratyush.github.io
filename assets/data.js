@@ -14,7 +14,8 @@ const SITE = {
   researchgate: "https://www.researchgate.net/profile/Pawel-Pratyush-2",
   github: "https://github.com/pawelpratyush",
   linkedin: "https://www.linkedin.com/in/pawel-pratyush-35624222a",
-  cv: "cv.pdf",            // drop your CV PDF next to index.html with this name
+  cv: "cv.pdf",            // long CV: keep the PDF next to index.html with this name
+  cvShort: "cv-short.pdf", // short CV: same folder. Set to "" to drop the popup and link straight to the long one
   photo: "images/profile.jpg" // drop your photo here; initials are shown until then
 };
 
