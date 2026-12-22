@@ -245,7 +245,7 @@
               <h3>${link !== "#" ? `<a href="${link}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
               <p class="authors">${bold(p.authors)}</p>
               ${p.blurb ? `<p class="blurb">${esc(p.blurb)}</p>` : ""}
-              ${p.key ? `<p class="key"><i class="fa-solid fa-star" aria-hidden="true"></i><b>Key contribution:</b> ${esc(p.key)}${p.keyRef ? ` (<a href="https://doi.org/${p.keyRef[1]}" target="_blank" rel="noopener">${esc(p.keyRef[0])}</a>).` : ""}</p>` : ""}
+              ${p.key ? `<p class="key"><b>Key contribution</b> ${esc(p.key)}${p.keyRef ? ` (<a href="https://doi.org/${p.keyRef[1]}" target="_blank" rel="noopener">${esc(p.keyRef[0])}</a>).` : ""}</p>` : ""}
               <div class="pub-actions">
                 ${p.doi ? `<a class="btn-sm" href="${link}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> DOI</a>` : ""}
                 ${p.pdf ? `<a class="btn-sm" href="${p.pdf}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> PDF</a>` : ""}

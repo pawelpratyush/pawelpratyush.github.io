@@ -19,7 +19,7 @@
 </head>
 <body>
 <main>
-  <section class="page-hero">
+  <section class="page-hero photo-hero">
     <div class="container">
       <p class="eyebrow">Contact</p>
       <h1>Get in touch</h1>
@@ -28,59 +28,41 @@
   </section>
 
   <section class="section" id="contact">
-    <div class="container contact-grid">
-      <div class="contact-card primary reveal">
-        <span class="ic"><i class="fa-regular fa-envelope"></i></span>
-        <span><b>Email</b>
-          <a data-site-href="email" data-site-text="email" href="mailto:pp5291@rit.edu">pp5291@rit.edu</a>
-          <a class="alt" data-site-href="email2" data-site-text="email2" href="mailto:pawel.pavi@gmail.com">pawel.pavi@gmail.com</a>
-        </span>
+    <div class="container reach">
+      <div class="reach-mail reveal">
+        <p class="reach-label">Email</p>
+        <a class="mail-main grad-text" data-site-href="email" data-site-text="email" href="mailto:pp5291@rit.edu">pp5291@rit.edu</a>
+        <p class="mail-alt">Secondary: <a data-site-href="email2" data-site-text="email2" href="mailto:pawel.pavi@gmail.com">pawel.pavi@gmail.com</a></p>
       </div>
-      <a class="contact-card reveal" data-site-href="phone" href="tel:+16693073832">
-        <span class="ic"><i class="fa-solid fa-phone"></i></span>
-        <span><b>Phone</b><span>+1 (669) 307-3832</span></span>
-      </a>
-      <div class="contact-card reveal">
-        <span class="ic"><i class="fa-solid fa-building-columns"></i></span>
-        <span><b>Affiliation</b><span>Golisano College of Computing and Information Sciences<br>Rochester Institute of Technology · Rochester, NY</span></span>
-      </div>
-      <a class="contact-card reveal" data-site-href="cv" href="cv.pdf" target="_blank" rel="noopener">
-        <span class="ic"><i class="fa-regular fa-file-lines"></i></span>
-        <span><b>CV</b><span>Download my CV (PDF)</span></span>
-      </a>
+      <dl class="reach-list reveal">
+        <div><dt>Phone</dt><dd><a data-site-href="phone" href="tel:+16693073832">+1 (669) 307-3832</a></dd></div>
+        <div><dt>Affiliation</dt><dd>Golisano College of Computing and Information Sciences<br>Rochester Institute of Technology · Rochester, NY</dd></div>
+        <div><dt>CV</dt><dd><a data-site-href="cv" href="cv.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a></dd></div>
+        <div id="profiles"><dt>Profiles</dt><dd class="reach-links">
+          <a data-site-href="scholar" href="#" target="_blank" rel="noopener">Google Scholar</a>
+          <a data-site-href="orcid" href="#" target="_blank" rel="noopener">ORCID</a>
+          <a data-site-href="researchgate" href="#" target="_blank" rel="noopener">ResearchGate</a>
+          <a data-site-href="github" href="#" target="_blank" rel="noopener">GitHub</a>
+          <a data-site-href="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        </dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="section alt" id="labs">
     <div class="container">
       <div class="section-head reveal"><div><p class="eyebrow">Research group</p><h2>Advisor &amp; labs</h2></div></div>
-      <p class="labs-lede reveal">I work across two labs that collaborate closely, combining protein language models with proteomics.</p>
-      <div class="contact-grid three">
-        <a class="contact-card reveal" href="https://www.rit.edu/computing/directory/dkcvcs-dukka-kc" target="_blank" rel="noopener">
-          <span class="ic"><i class="fa-solid fa-user-tie"></i></span>
-          <span><b>Advisor</b><span>Dr. Dukka B. KC<br>Professor and Chair, Department of Computer Science, RIT</span></span>
-        </a>
-        <a class="contact-card reveal" href="https://kclabmtu.github.io/" target="_blank" rel="noopener">
-          <span class="ic"><i class="fa-solid fa-flask"></i></span>
-          <span><b>KC Lab</b><span>Machine learning for protein bioinformatics<br>PI: Dr. Dukka B. KC</span></span>
-        </a>
-        <a class="contact-card reveal" href="https://www.schulzelab.org/" target="_blank" rel="noopener">
-          <span class="ic"><i class="fa-solid fa-dna"></i></span>
-          <span><b>Schulze Lab</b><span>Proteomics and protein glycosylation<br>PI: Dr. Stefan Schulze, Thomas H. Gosnell School of Life Sciences, RIT</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="profiles">
-    <div class="container">
-      <div class="section-head reveal"><div><p class="eyebrow">Elsewhere</p><h2>Profiles</h2></div></div>
-      <ul class="profile-list reveal">
-        <li><a data-site-href="scholar" href="#" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i>Google Scholar</a></li>
-        <li><a data-site-href="orcid" href="#" target="_blank" rel="noopener"><i class="ai ai-orcid"></i>ORCID</a></li>
-        <li><a data-site-href="researchgate" href="#" target="_blank" rel="noopener"><i class="ai ai-researchgate"></i>ResearchGate</a></li>
-        <li><a data-site-href="github" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a></li>
-        <li><a data-site-href="linkedin" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a></li>
+      <p class="labs-lede reveal">I work across two labs at RIT that collaborate closely, building computational methods from wet-lab datasets.</p>
+      <ul class="lab-rows reveal">
+        <li><span class="reach-label">Advisor</span>
+          <h3><a href="https://www.rit.edu/computing/directory/dkcvcs-dukka-kc" target="_blank" rel="noopener">Dr. Dukka B. KC</a></h3>
+          <p>Professor and Chair, Department of Computer Science<span>Golisano College of Computing and Information Sciences, RIT</span></p></li>
+        <li><span class="reach-label">Primary lab</span>
+          <h3><a href="https://kclabmtu.github.io/" target="_blank" rel="noopener">KC Lab</a></h3>
+          <p>Machine learning for protein bioinformatics<span>PI: Dr. Dukka B. KC</span></p></li>
+        <li><span class="reach-label">Collaborating lab</span>
+          <h3><a href="https://www.schulzelab.org/" target="_blank" rel="noopener">Schulze Lab</a></h3>
+          <p>Proteomics and protein glycosylation<span>PI: Dr. Stefan Schulze, Thomas H. Gosnell School of Life Sciences, RIT</span></p></li>
       </ul>
     </div>
   </section>
