@@ -103,39 +103,78 @@
     document.body.append(el);
   }
 
-  /* ---------- CV popup: short or long ---------- */
+  /* ---------- CV popup: pick short or long, read it there, download it ---------- */
   // Every CV link opens this. Without it (no script, no short CV set, or a cmd/ctrl-click) the link goes to the long CV.
   function cvPopup() {
     const links = document.querySelectorAll('[data-cv], .nav-cv, [data-site-href="cv"]');
     if (!SITE.cvShort || !links.length || !window.HTMLDialogElement) return;
     const file = SITE.name.replace(/\s+/g, "_");
-    const option = (href, name, title, note) => `
-      <a class="cv-opt" href="${esc(href)}" download="${esc(name)}">
-        <span><b>${title}</b><small>${note}</small></span><i class="fa-solid fa-download" aria-hidden="true"></i>
-      </a>`;
+    const CVS = {
+      short: { href: SITE.cvShort, name: `${file}_CV_short.pdf`, title: "Short CV", note: "A quick overview" },
+      long: { href: SITE.cv, name: `${file}_CV.pdf`, title: "Long CV", note: "All publications, talks and service" }
+    };
+    // Phone and tablet browsers can't scroll a PDF inside a page, so there the CV opens in their own viewer.
+    const inPage = () => navigator.pdfViewerEnabled !== false && matchMedia("(hover: hover) and (pointer: fine) and (min-width: 700px)").matches;
     const box = document.createElement("dialog");
     box.className = "cv-box";
     box.setAttribute("aria-labelledby", "cv-box-title");
+    const close = `<button type="button" class="cv-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>`;
     box.innerHTML = `
-      <div class="cv-box-in">
+      <div class="cv-pick">
+        <div class="cv-box-head"><h2 id="cv-box-title">Which CV would you like?</h2>${close}</div>
+        ${Object.entries(CVS).map(([k, c]) => `
+        <div class="cv-opt">
+          <a class="cv-view" data-view="${k}" href="${esc(c.href)}" target="_blank" rel="noopener"><b>${c.title}</b><small>${c.note}</small></a>
+          <a class="cv-dl" href="${esc(c.href)}" download="${esc(c.name)}" aria-label="Download ${c.title}" title="Download"><i class="fa-solid fa-download"></i></a>
+        </div>`).join("")}
+      </div>
+      <div class="cv-read" hidden>
         <div class="cv-box-head">
-          <h2 id="cv-box-title">Which CV would you like?</h2>
-          <button type="button" class="cv-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+          <div class="cv-tabs">${Object.entries(CVS).map(([k, c]) => `<button type="button" data-view="${k}">${c.title}</button>`).join("")}</div>
+          <div class="cv-acts"><a class="btn btn-primary cv-get"><i class="fa-solid fa-download"></i> Download</a>${close}</div>
         </div>
-        ${option(SITE.cvShort, `${file}_CV_short.pdf`, "Short CV", "A quick overview")}
-        ${option(SITE.cv, `${file}_CV.pdf`, "Long CV", "All publications, talks and service")}
+        <div class="cv-page"></div>
       </div>`;
     document.body.append(box);
+    const pick = box.querySelector(".cv-pick"), read = box.querySelector(".cv-read"), page = box.querySelector(".cv-page"), get = box.querySelector(".cv-get");
+    const reset = () => { pick.hidden = false; read.hidden = true; box.classList.remove("reading"); page.textContent = ""; };
+    const view = k => {
+      const c = CVS[k], frame = document.createElement("iframe"); // a new frame each time keeps the Back button clean
+      frame.src = c.href + "#toolbar=0&navpanes=0&view=FitH";
+      frame.title = c.title;
+      page.replaceChildren(frame);
+      get.href = c.href;
+      get.download = c.name;
+      read.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === k));
+      pick.hidden = true; read.hidden = false; box.classList.add("reading");
+    };
     links.forEach(a => {
       a.setAttribute("aria-haspopup", "dialog");
       a.addEventListener("click", e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
+        reset();
         box.showModal();
+        if (!box.querySelector('[data-view="short"]') && inPage()) view("long"); // nothing to choose between
       });
     });
-    // close on the X, on a choice, or on a click outside the box (Esc is built in)
-    box.addEventListener("click", e => { if (e.target === box || e.target.closest(".cv-close, .cv-opt")) box.close(); });
+    // no short CV uploaded yet: offer only the long one
+    fetch(SITE.cvShort, { method: "HEAD" }).then(r => {
+      if (r.ok) return;
+      box.querySelectorAll('[data-view="short"]').forEach(e => (e.closest(".cv-opt") || e).remove());
+      box.querySelector("#cv-box-title").textContent = "Curriculum vitae";
+      box.querySelector(".cv-pick b").textContent = "View CV";
+      box.querySelector(".cv-tabs button").textContent = "Curriculum vitae";
+    }).catch(() => {});
+    box.addEventListener("close", reset);
+    box.addEventListener("click", e => {
+      if (e.target === box || e.target.closest(".cv-close")) return box.close();
+      const v = e.target.closest("[data-view]");
+      if (!v || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (v.tagName === "A" && !inPage()) return; // follow the link to the browser's own viewer
+      e.preventDefault();
+      view(v.dataset.view);
+    });
   }
 
   /* ---------- hero portrait + social buttons ---------- */
