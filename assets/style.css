@@ -39,38 +39,8 @@
   --radius: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a1020;
-    --bg-soft: #0e1628;
-    --surface: #111b30;
-    --ink: #e8eef8;
-    --ink-2: #c4cfdf;
-    --muted: #8b9bb4;
-    --line: #1f2b44;
-    --accent: #7aaeff;
-    --accent-ink: #0a1020;
-    --accent-2: #2dd4bf;
-    --accent-soft: #15243f;
-    --dot: rgba(122, 174, 255, .12);
-    --shadow-sm: none;
-    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
-    --nav-bg: rgba(10, 16, 32, .75);
-    --c-publication: #4ade80;
-    --c-talk: #7aaeff;
-    --c-award: #fbbf24;
-    --c-grant: #c084fc;
-    --c-milestone: #a3b1c6;
-    --c-service: #2dd4bf;
-    --c-teaching: #fb7185;
-    --c-journal: #4ade80;
-    --c-chapter: #fb923c;
-    --c-oral: #7aaeff;
-    --c-poster: #c084fc;
-    --c-talkk: #2dd4bf;
-  }
-}
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0a1020;
   --bg-soft: #0e1628;
   --surface: #111b30;
@@ -267,20 +237,6 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
   display: grid !important; place-items: center; background: linear-gradient(150deg, #123a6b, #1d56a3 55%, #0d9488);
   color: #fff; font-family: var(--serif); font-size: 5rem; font-weight: 500; letter-spacing: .02em;
 }
-.float-chip {
-  position: absolute; display: flex; align-items: center; gap: 10px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
-  padding: 10px 14px; font-size: .8rem; line-height: 1.3; color: var(--ink-2); white-space: nowrap;
-}
-.float-chip b { display: block; font-size: .86rem; }
-.float-chip .ic {
-  width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-size: .9rem;
-  background: var(--accent-soft); color: var(--accent);
-}
-.chip-a { left: -96px; bottom: 14px; }
-.chip-b { right: -84px; top: 2px; }
-@media (max-width: 1200px) { .chip-a { left: -60px; bottom: -12px; } .chip-b { right: -14px; top: -26px; } }
-.chip-b .ic { color: var(--c-award); background: color-mix(in srgb, var(--c-award) 14%, transparent); }
 
 /* ---------- Stats ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 58px;
@@ -522,8 +478,6 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .portrait-wrap { order: -1; }
   .portrait { width: 260px; height: 260px; }
-  .chip-a { left: -130px; bottom: 10px; }
-  .chip-b { right: -130px; top: 6px; }
   .about-grid { grid-template-columns: 1fr; }
   .feature-grid { grid-template-columns: 1fr; }
   .dir-grid, .two-col { grid-template-columns: 1fr; }
@@ -547,13 +501,6 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
 @media (max-width: 600px) {
   .container { padding: 0 16px; }
   .hero { padding: 32px 0 36px; }
-  /* smaller badges at the corners of the photo, clear of the face */
-  .portrait-wrap { width: 100%; max-width: 370px; display: grid; justify-items: center; padding: 14px 0 18px; }
-  .float-chip { padding: 7px 10px 7px 8px; gap: 8px; font-size: .7rem; line-height: 1.35; }
-  .float-chip b { font-size: .75rem; }
-  .float-chip .ic { width: 26px; height: 26px; border-radius: 8px; font-size: .75rem; }
-  .chip-a { left: 0; bottom: 0; }
-  .chip-b { right: 0; top: 0; }
   .lead { font-size: 1.05rem; }
   .section { padding: 54px 0; }
   .section-head h2 { font-size: 1.65rem; }
@@ -806,7 +753,6 @@ h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; }
 .grad-text { background: linear-gradient(90deg, #7c3aed, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-weight: 600; }
 
 :root[data-theme="dark"] .grad-text { background-image: linear-gradient(90deg, #a78bfa, #f472b6); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grad-text { background-image: linear-gradient(90deg, #a78bfa, #f472b6); } }
 @media (max-width: 700px) { .year-group .pub-fig { margin: 0 0 14px; padding: 0; } }
 
 /* ---------- "On this page" jump bar (Research, Publications) ---------- */

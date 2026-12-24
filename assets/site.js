@@ -29,10 +29,9 @@
   };
 
   /* ---------- theme ---------- */
+  // light unless the visitor has switched to dark with the button
   function currentTheme() {
-    const t = document.documentElement.getAttribute("data-theme");
-    if (t) return t;
-    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
   function syncThemeIcon(btn) {
     const dark = currentTheme() === "dark";
